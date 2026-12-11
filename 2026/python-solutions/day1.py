@@ -28,7 +28,7 @@ def get_id_counts(id_list):
     return id_counts
 
 
-def multiply_three_most_common_ids_product(sorted_id_counts):
+def get_three_most_common_ids_product(sorted_id_counts):
     # Multiply top three ids
     product = 1
     for id in sorted_id_counts[:3]:
@@ -47,7 +47,7 @@ try:
     sorted_id_counts = sorted(id_counts, key=id_counts.get, reverse=True)
 
     # Part 1: Identify the three most common IDs in the list
-    multiply_three_most_common_ids_product(sorted_id_counts)
+    get_three_most_common_ids_product(sorted_id_counts)
 
 
 except Exception as err:
