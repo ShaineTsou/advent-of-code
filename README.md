@@ -5,6 +5,7 @@
 This repo contains my JavaScript and Python solutions to [Advent of Code](https://adventofcode.com/).
 
 ## Python Solutions
+### [Advent of Code 2026](./2026/python-solutions)
 ### [Advent of Code 2015](./2015/python-solutions)
 
 ## JavaScript Solutions
