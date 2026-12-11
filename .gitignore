@@ -1,3 +1,10 @@
+# Exclude inputs folders
+**/inputs/
+
+# Python
+**/__pycache__/
+*.py[cod]
+
 # General
 .DS_Store
 .AppleDouble
