@@ -38,7 +38,10 @@ def get_total_distance(program):
 
 try:
     program = get_waypoints_program()
+
+    # Part 1: Calculate the distance the original program would cause the robot to travel
     total_distance = get_total_distance(program)
-    print(f"Total distance: {total_distance}")
+    print(f"Part 1 Answer: Total distance {total_distance}")
+
 except Exception as err:
     print(f"Error: {err}")
