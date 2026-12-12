@@ -1,4 +1,4 @@
-# Puzzle Day 1 - Part 1: https://adventofcode.com/2026/day/1
+# Puzzle Day 1: https://adventofcode.com/2026/day/1
 
 from pathlib import Path
 
