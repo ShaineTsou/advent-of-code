@@ -18,61 +18,76 @@ def get_map():
         return [list(row) for row in rows]
 
 
-def get_edge_idx(index, sqr_size):
-    return index + sqr_size - 1
+def get_sqr_vertices(cur_pos, delta_rc):
+    # Get rotated square vertices
+    # The current point (A) is assumed to be the top vertex (top-left vertex if delta_r is 0)
+    # Calculate indices clockwise: A -> B -> C -> D
+    delta_r, delta_c = delta_rc
+    pos_A = cur_pos
+
+    pos_B = (pos_A[0] + delta_r, pos_A[1] + delta_c)
+    pos_C = (pos_B[0] + delta_c, pos_B[1] - delta_r)
+    pos_D = (pos_C[0] - delta_r, pos_C[1] - delta_c)
+
+    return (pos_A, pos_B, pos_C, pos_D)
 
 
-def is_tree_sqr(map, cur_pos=(0, 0), sqr_size=2):
-    row_idx, col_idx = cur_pos
-    sqr_bottom_idx = get_edge_idx(row_idx, sqr_size)
-    sqr_right_idx = get_edge_idx(col_idx, sqr_size)
-
-    corners = [
-        (row_idx, col_idx),
-        (row_idx, sqr_right_idx),
-        (sqr_bottom_idx, col_idx),
-        (sqr_bottom_idx, sqr_right_idx),
-    ]
-
-    is_square = True
-
-    for row, col in corners:
-        if map[row][col] != TREE:
-            is_square = False
-            break
-
-    return is_square
-
-
-def count_grid_sqrs(map):
+def is_valid_vertices(map, sqr_vertices):
     max_row = len(map) - 1
     max_col = len(map[0]) - 1
 
-    total_sqrs = 0
+    is_valid = True
 
-    for sqr_size in range(2, len(map[0]) + 1):
-        for row_idx, row in enumerate(map):
-            if get_edge_idx(row_idx, sqr_size) > max_row:
-                break
+    for row_idx, col_idx in sqr_vertices:
+        if row_idx > max_row or row_idx < 0 or col_idx > max_col or col_idx < 0:
+            is_valid = False
 
-            for col_idx, col in enumerate(row):
-                if get_edge_idx(col_idx, sqr_size) > max_col:
-                    break
+    return is_valid
 
-                is_square = is_tree_sqr(map, (row_idx, col_idx), sqr_size)
 
-                if is_square:
-                    total_sqrs += 1
+def is_tree_sqr(map, sqr_vertices):
+    if not is_valid_vertices(map, sqr_vertices):
+        return False
 
-    return total_sqrs
+    is_all_trees = True
+
+    for row, col in sqr_vertices:
+        if map[row][col] != TREE:
+            is_all_trees = False
+            break
+
+    return is_all_trees
 
 
 try:
     map = get_map()
 
-    # Part 1: Count the number of grid-aligned squares the map contains
-    grid_sqrs = count_grid_sqrs(map)
-    print(f"Part 1 Answer: Total squares {grid_sqrs}")
+    grid_sqrs = 0
+    total_sqrs = 0
+
+    for idx_row, row in enumerate(map):
+        for idx_col, col in enumerate(row):
+            for delta_r in range(len(map)):
+                for delta_c in range(1, len(map[0])):
+                    if col != TREE:
+                        break
+
+                    sqr_vertices = get_sqr_vertices(
+                        (idx_row, idx_col), (delta_r, delta_c)
+                    )
+
+                    is_valid = is_valid_vertices(map, sqr_vertices)
+
+                    # Check if vertices construct a tree square
+                    if is_tree_sqr(map, sqr_vertices):
+                        # Part 1: Count grid-aligned tree squares
+                        grid_sqrs = grid_sqrs + 1 if delta_r == 0 else grid_sqrs
+
+                        # Part 2: Count grid-aligned and rotated tree squares altogether
+                        total_sqrs += 1
+
+    print("Part 1 Answer: Total grid-aligned squares ", grid_sqrs)
+    print("Part 2 Answer: Total grid-aligned and rotated squares ", total_sqrs)
 
 except Exception as err:
     print(f"Error: {err}")
