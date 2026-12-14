@@ -15,6 +15,12 @@ def get_barcodes():
         return [list(string) for string in barcode_strings]
 
 
+def get_single_barcode():
+    with open(input_path, "r") as file:
+        lines = file.read()
+        return list(lines.replace("\n", ""))
+
+
 def get_colour_positions(barcode):
     colour_positions = []
 
@@ -54,6 +60,7 @@ def count_instructions(barcode):
 
 
 try:
+    # Part 1: Count the total number of instructions required to print barcodes line-by-line
     barcodes = get_barcodes()
     total = 0
 
@@ -62,5 +69,10 @@ try:
         total += subtotal
 
     print(f"Part 1 Answer: Total instructions {total}")
+
+    # Part 2: Count the fewest number of instructions required to print the single giant barcode
+    single_barcode = get_single_barcode()
+    single_barcode_total = count_instructions(single_barcode)
+    print(f"Part 2 Answer: Single barcode total instructions: {single_barcode_total}")
 except Exception as err:
     print(f"Error: {err}")
